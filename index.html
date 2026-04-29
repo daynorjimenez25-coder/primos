@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teoría de Números: Primos - ICM 2026</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --bg-color: #f8f9fa;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        header p {
+            margin-top: 0.5rem;
+            color: #bdc3c7;
+        }
+        nav {
+            background-color: var(--secondary-color);
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+        }
+        nav a {
+            text-decoration: none;
+            color: white;
+            border: 2px solid white;
+            padding: 0.5rem 1.5rem;
+            margin: 0 0.5rem;
+            font-size: 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        nav a:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+            scroll-margin-top: 80px;
+        }
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+        .tool-card {
+            background: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        input[type="number"] {
+            padding: 0.5rem;
+            font-size: 1rem;
+            width: 150px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+        }
+        .btn-action {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+        }
+        .btn-action:hover {
+            background-color: #2980b9;
+        }
+        .result {
+            margin-top: 1rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            word-wrap: break-word;
+        }
+        .math-equation {
+            display: block;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.2rem;
+            margin: 1.5rem 0;
+            background: #f1f2f6;
+            padding: 1rem;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Módulo de Números Primos</h1>
+        <p>Material de Preparación y Herramientas Interactivas - ICM 2026</p>
+    </header>
+
+    <nav>
+        <a href="#ejercicios">Ejercicios Interactivos</a>
+        <a href="#recomendaciones">Guía de Recomendaciones</a>
+    </nav>
+
+    <main>
+        <section id="ejercicios" class="section">
+            <h2>Ejercicios Prácticos Computacionales</h2>
+            
+            <div class="tool-card">
+                <h3>1. Verificador de Primalidad</h3>
+                <p>Ingresa un número para verificar si es primo.</p>
+                <input type="number" id="input-verify" min="1" placeholder="Ej. 17">
+                <button class="btn-action" onclick="verificarPrimo()">Verificar</button>
+                <div id="resultado-verify" class="result"></div>
+            </div>
+
+            <div class="tool-card">
+                <h3>2. Generador Secuencial</h3>
+                <p>Ingresa la cantidad de números primos que deseas generar.</p>
+                <input type="number" id="input-generate" min="1" placeholder="Ej. 10">
+                <button class="btn-action" onclick="generarPrimos()">Generar</button>
+                <div id="resultado-generate" class="result"></div>
+            </div>
+
+            <div class="tool-card">
+                <h3>3. Criba de Eratóstenes</h3>
+                <p>Ingresa un número límite (N) para visualizar todos los primos hasta ese valor.</p>
+                <input type="number" id="input-criba" min="2" placeholder="Ej. 50">
+                <button class="btn-action" onclick="calcularCriba()">Calcular Criba</button>
+                <div id="resultado-criba" class="result"></div>
+            </div>
+        </section>
+
+        <section id="recomendaciones" class="section">
+            <h2>Guía de Recomendaciones</h2>
+            
+            <h3>1. Introducción</h3>
+            <p>El estudio de los números primos es uno de los pilares de la teoría de números. Como se define en la literatura clásica, un número primo es un entero natural mayor a 1 cuyos únicos divisores son 1 y sí mismo.</p>
+
+            <h3>2. Enfoque en Demostraciones Lógicas</h3>
+            <p>Se recomienda plantear ejercicios que utilicen cuantificadores universales y existenciales. Un ejemplo clásico es demostrar la infinitud de los números primos mediante la reducción al absurdo, basándose en el Teorema de Euclides:</p>
+            <div class="math-equation">
+                &forall; n &isin; &#8484;<sup>+</sup>, &exist; p &gt; n | p &isin; &#8473;
+            </div>
+
+            <h3>3. Implementación Computacional y Eficiencia</h3>
+            <p>Para ejercicios de programación, es vital no solo verificar la primalidad, sino analizar el orden de complejidad. Se sugiere el uso de algoritmos optimizados como la Criba de Eratóstenes.</p>
+        </section>
+    </main>
+
+    <script>
+        // Función auxiliar matemática
+        function isPrimeLogic(num) {
+            if (num <= 1) return false;
+            if (num <= 3) return true;
+            if (num % 2 === 0 || num % 3 === 0) return false;
+            for (let i = 5; i * i <= num; i += 6) {
+                if (num % i === 0 || num % (i + 2) === 0) return false;
+            }
+            return true;
+        }
+
+        // 1. Verificador
+        function verificarPrimo() {
+            const val = parseInt(document.getElementById('input-verify').value);
+            const resDiv = document.getElementById('resultado-verify');
+            if (isNaN(val) || val < 1) {
+                resDiv.innerHTML = "<span style='color:red;'>Ingresa un entero positivo.</span>";
+                return;
+            }
+            if (isPrimeLogic(val)) {
+                resDiv.innerHTML = "¡El número " + val + " ES primo!";
+                resDiv.style.color = "green";
+            } else {
+                resDiv.innerHTML = "El número " + val + " NO es primo.";
+                resDiv.style.color = "#c0392b";
+            }
+        }
+
+        // 2. Generador
+        function generarPrimos() {
+            const count = parseInt(document.getElementById('input-generate').value);
+            const resDiv = document.getElementById('resultado-generate');
+            if (isNaN(count) || count < 1) {
+                resDiv.innerHTML = "<span style='color:red;'>Ingresa una cantidad mayor a 0.</span>";
+                return;
+            }
+            let primos = [];
+            let num = 2;
+            while (primos.length < count) {
+                if (isPrimeLogic(num)) primos.push(num);
+                num++;
+            }
+            resDiv.innerHTML = "Primeros " + count + " primos: <br><br> <span style='color:#2c3e50; font-weight:normal;'>" + primos.join(", ") + "</span>";
+            resDiv.style.color = "#2c3e50";
+        }
+
+        // 3. Criba de Eratóstenes
+        function calcularCriba() {
+            const limite = parseInt(document.getElementById('input-criba').value);
+            const resDiv = document.getElementById('resultado-criba');
+            
+            if (isNaN(limite) || limite < 2) {
+                resDiv.innerHTML = "<span style='color:red;'>El límite debe ser mayor o igual a 2.</span>";
+                return;
+            }
+
+            // Lógica de la criba traducida de tu código de Octave a JS
+            let esPrimo = Array(limite + 1).fill(true);
+            esPrimo[0] = false;
+            esPrimo[1] = false;
+
+            for (let p = 2; p * p <= limite; p++) {
+                if (esPrimo[p] === true) {
+                    for (let i = p * p; i <= limite; i += p) {
+                        esPrimo[i] = false; // Tachamos los múltiplos
+                    }
+                }
+            }
+
+            let primos = [];
+            for (let p = 2; p <= limite; p++) {
+                if (esPrimo[p]) {
+                    primos.push(p);
+                }
+            }
+
+            resDiv.innerHTML = "Primos hasta " + limite + ": <br><br> <span style='color:#2c3e50; font-weight:normal;'>" + primos.join(", ") + "</span>";
+            resDiv.style.color = "#2c3e50";
+        }
+    </script>
+</body>
+</html>
